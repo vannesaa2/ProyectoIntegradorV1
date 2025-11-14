@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:fragment="head">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'hospital-teal': '#00BFA6',
+                        'hospital-teal-dark': '#00897B',
+                        'hospital-purple': '#4A148C',
+                        'hospital-purple-dark': '#311B92',
+                    }
+                }
+            }
+        }
+    </script>
+    <title>Hospital San Rafael - Control de Equipos</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="h-screen w-screen">
+<header th:fragment="header">
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20">
+            <div class="flex items-center justify-between h-full">
+                <a th:href="@{/}" class="flex items-center gap-3">
+                    <img th:src="@{/images/logo-hospital.jpg}" alt="Hospital San Rafael" class="h-16 w-16 object-contain rounded-lg">
+                    <span class="flex flex-col leading-tight">
+                        <span class="text-xl font-bold text-hospital-purple">Hospital San Rafael</span>
+                        <span class="text-sm font-medium text-hospital-teal">Control de Equipos Biomédicos</span>
+                    </span>
+                </a>
+                <div id="menuDesktop" class="hidden md:flex items-center gap-8">
+                    <ul class="flex items-center gap-6 text-slate-700 font-medium">
+                        <li>
+                            <a th:href="@{/}" class="hover:text-hospital-teal flex items-center gap-2 hover:underline underline-offset-4 transition-colors">
+                                <i class="fa-solid fa-house"></i>
+                                Inicio
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/movimientos/dentro}" class="hover:text-hospital-teal flex items-center gap-2 hover:underline underline-offset-4 transition-colors">
+                                <i class="fa-solid fa-clipboard-check"></i>
+                                Equipos Dentro
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/equipos}" class="hover:text-hospital-teal hover:underline underline-offset-4 transition-colors">
+                                <i class="fa-solid fa-laptop-medical"></i>
+                                Equipos
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/movimientos}" class="hover:text-hospital-teal hover:underline underline-offset-4 transition-colors">
+                                <i class="fa-solid fa-list"></i>
+                                Historial
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/usuarios}" class="hover:text-hospital-teal hover:underline underline-offset-4 transition-colors">
+                                <i class="fa-solid fa-users"></i>
+                                Usuarios
+                            </a>
+                        </li>
+                        <li>
+                            <a th:href="@{/about}" class="hover:text-hospital-teal hover:underline underline-offset-4 transition-colors">
+                                Acerca de
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="flex items-center gap-3 ml-2">
+                        <a th:href="@{/login}" class="inline-flex px-5 py-2.5 rounded-xl bg-hospital-teal hover:bg-hospital-teal-dark text-white font-semibold transition-all shadow-md hover:shadow-lg">
+                            <i class="fa-solid fa-sign-in-alt mr-2"></i>Login
+                        </a>
+                        <form th:action="@{/logout}" method="post">
+                            <button type="submit" class="inline-flex px-5 py-2.5 rounded-xl bg-hospital-purple hover:bg-hospital-purple-dark text-white font-semibold transition-all shadow-md hover:shadow-lg">
+                                <i class="fa-solid fa-sign-out-alt mr-2"></i>Logout
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+</header>
+<footer th:fragment="footer" class="w-screen text-white py-6 bg-gradient-to-r from-hospital-purple to-hospital-purple-dark">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 items-center">
+        <div class="flex items-center gap-4">
+            <img th:src="@{/images/logo-hospital.jpg}" alt="Hospital San Rafael" class="h-14 w-14 object-contain rounded-lg bg-white p-1">
+            <div class="leading-tight">
+                <div class="text-lg font-bold">Hospital San Rafael</div>
+                <div class="text-sm opacity-90">Sistema de Control de Equipos</div>
+            </div>
+        </div>
+        <div class="text-center">
+            <p class="text-sm">&copy; 2025 Hospital San Rafael de Tunja</p>
+            <p class="text-xs opacity-80">Todos los derechos reservados</p>
+        </div>
+        <div class="flex justify-end gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-location-dot"></i>
+                <span>Tunja, Boyacá</span>
+            </div>
+        </div>
+    </div>
+</footer>
+</body>
+</html>

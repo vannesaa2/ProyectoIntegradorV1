@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{layout/layout :: head}"></head>
+<body class="min-h-screen flex flex-col bg-gradient-to-br from-teal-50 via-white to-purple-50">
+<header th:replace="~{layout/layout :: header}"></header>
+
+<main class="flex-1 pt-28 px-6 pb-32">
+    <section class="max-w-4xl mx-auto bg-white rounded-2xl shadow-lg p-8 border-2 border-teal-100">
+        <div class="flex items-center gap-3 mb-6">
+            <div class="bg-gradient-to-br from-purple-500 to-purple-700 p-3 rounded-xl">
+                <i class="fa-solid fa-arrow-right-to-bracket text-2xl text-white"></i>
+            </div>
+            <h1 class="text-2xl font-bold bg-gradient-to-r from-purple-900 to-teal-600 bg-clip-text text-transparent">[[${title}]]</h1>
+        </div>
+
+        <form th:action="@{/movimientos/entrada/nuevo}" th:object="${movimiento}" method="post"
+              class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Equipo: *</label>
+                <select name="equipoId" required
+                        class="mt-1 block w-full border-2 border-slate-200 rounded-lg px-4 py-2.5 focus:border-hospital-teal focus:ring-2 focus:ring-hospital-teal focus:ring-opacity-30 transition-colors">
+                    <option value="">-- Seleccione un equipo --</option>
+                    <option th:each="eq : ${equipos}" th:value="${eq.idEquipo}">
+                        [[${eq.serial}]] - [[${eq.tipo}]] ([[${eq.marca}]] [[${eq.modelo}]])
+                    </option>
+                </select>
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Registrado por: *</label>
+                <select name="usuarioId" required
+                        class="mt-1 block w-full border-2 border-slate-200 rounded-lg px-4 py-2.5 focus:border-hospital-teal focus:ring-2 focus:ring-hospital-teal focus:ring-opacity-30 transition-colors">
+                    <option value="">-- Seleccione usuario --</option>
+                    <option th:each="usr : ${usuarios}" th:value="${usr.idUsuario}">
+                        [[${usr.nombre}]] [[${usr.apellido}]] - [[${usr.rol.nombreRol}]]
+                    </option>
+                </select>
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Área Destino: *</label>
+                <input type="text" th:field="*{areaDestino}"
+                       class="mt-1 block w-full border-2 border-slate-200 rounded-lg px-4 py-2.5 focus:border-hospital-teal focus:ring-2 focus:ring-hospital-teal focus:ring-opacity-30 transition-colors"
+                       placeholder="UCI, Urgencias, Quirófano, etc." maxlength="150" />
+                <p class="text-red-600 text-sm mt-1" th:if="${#fields.hasErrors('areaDestino')}" th:errors="*{areaDestino}">Error</p>
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Motivo/Orden de Servicio: *</label>
+                <textarea th:field="*{motivo}" rows="3"
+                          class="mt-1 block w-full border-2 border-slate-200 rounded-lg px-4 py-2.5 focus:border-hospital-teal focus:ring-2 focus:ring-hospital-teal focus:ring-opacity-30 transition-colors"
+                          placeholder="Mantenimiento preventivo, Reparación, Calibración, etc." maxlength="250"></textarea>
+                <p class="text-red-600 text-sm mt-1" th:if="${#fields.hasErrors('motivo')}" th:errors="*{motivo}">Error</p>
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-slate-700 mb-1">URL de Foto del Equipo/Etiqueta:</label>
+                <input type="text" th:field="*{fotoUrl}"
+                       class="mt-1 block w-full border-2 border-slate-200 rounded-lg px-4 py-2.5 focus:border-hospital-teal focus:ring-2 focus:ring-hospital-teal focus:ring-opacity-30 transition-colors"
+                       placeholder="/uploads/foto123.jpg" maxlength="500" />
+                <p class="text-xs text-slate-500 mt-1">Opcional: URL o ruta de la foto del equipo</p>
+            </div>
+
+            <div class="md:col-span-2">
+                <label class="block text-sm font-medium text-slate-700 mb-1">Observaciones:</label>
+                <textarea th:field="*{observacion}" rows="3"
+                          class="mt-1 block w-full border-2 border-slate-200 rounded-lg px-4 py-2.5 focus:border-hospital-teal focus:ring-2 focus:ring-hospital-teal focus:ring-opacity-30 transition-colors"
+                          placeholder="Notas adicionales sobre el ingreso del equipo" maxlength="500"></textarea>
+            </div>
+
+            <div class="md:col-span-2 bg-teal-50 border-l-4 border-teal-500 rounded-lg p-4">
+                <div class="flex items-start gap-2">
+                    <i class="fa-solid fa-info-circle text-teal-600 text-lg mt-1"></i>
+                    <div class="text-sm text-teal-900">
+                        <p class="font-semibold mb-1">Información importante:</p>
+                        <ul class="list-disc list-inside space-y-1">
+                            <li>La fecha y hora de entrada se registran automáticamente</li>
+                            <li>El equipo quedará con estado "DENTRO"</li>
+                            <li>Podrás registrar la salida desde la vista "Equipos Dentro"</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="md:col-span-2 flex justify-between mt-6">
+                <button type="submit" class="inline-flex items-center gap-2 bg-hospital-teal hover:bg-hospital-teal-dark text-white font-semibold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition-all">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Registrar Entrada
+                </button>
+                <a th:href="@{/movimientos/dentro}" class="inline-flex items-center gap-2 bg-gray-500 hover:bg-gray-700 text-white font-semibold px-6 py-3 rounded-xl shadow-md hover:shadow-lg transition-all">
+                    <i class="fa-solid fa-times"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </section>
+</main>
+
+<footer th:replace="~{layout/layout :: footer}"></footer>
+</body>
+</html>
